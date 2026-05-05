@@ -1,0 +1,107 @@
+// ─── Header ─────────────────────────────────────────────────────────────────
+ion-header ion-toolbar {
+  --background: var(--bg0);
+  --border-width: 0;
+  padding: 8px 16px 0;
+  padding-top: calc(env(safe-area-inset-top) + 12px);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.app-logo {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--neon);
+  letter-spacing: 2px;
+  text-shadow: var(--neon-glow);
+
+  .logo-dim {
+    color: var(--txt2);
+    font-weight: 400;
+  }
+}
+
+// ─── Sección header ──────────────────────────────────────────────────────────
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px 8px;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--txt2);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-count {
+  font-size: 11px;
+  color: var(--neon);
+  letter-spacing: 0.5px;
+}
+
+ion-content {
+  --background: var(--bg0);
+}
+
+// ─── Grid de resultados ───────────────────────────────────────────────────────
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 18px 100px;
+}
+
+// ─── Empty state ─────────────────────────────────────────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 32px;
+  text-align: center;
+  gap: 10px;
+}
+
+.empty-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--neon-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.empty-icon {
+  font-size: 28px;
+  color: var(--txt2);
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--txt1);
+  margin: 0;
+}
+
+.empty-sub {
+  font-size: 13px;
+  color: var(--txt2);
+  line-height: 1.6;
+  margin: 0;
+
+  strong {
+    color: var(--txt1);
+  }
+}

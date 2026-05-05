@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="header-top">
+      <div class="app-logo">MY<span class="logo-dim">STEAMY</span></div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="section-header">
+    <h2 class="section-title">Mis Favoritos</h2>
+    <span class="section-count">{{ favoriteGames.length }} juegos</span>
+  </div>
+
+  <div class="empty-state" *ngIf="favoriteGames.length === 0">
+    <div class="empty-icon-wrap">
+      <ion-icon name="heart-dislike-outline" class="empty-icon"></ion-icon>
+    </div>
+    <h3 class="empty-title">Sin favoritos</h3>
+    <p class="empty-sub">Aún no has guardado ningún juego. <strong>¡Explora y añade tus favoritos!</strong></p>
+  </div>
+
+  <div class="results-grid" *ngIf="favoriteGames.length > 0">
+    <app-card
+      *ngFor="let game of favoriteGames"
+      [game]="game"
+      [isFavorite]="true"
+      (favoriteToggled)="removeFavorite($event)"
+      (cardClicked)="openGameDetail($event)">
+    </app-card>
+  </div>
+</ion-content>

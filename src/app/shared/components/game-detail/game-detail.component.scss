@@ -1,0 +1,169 @@
+ion-content {
+  --background: #141920; // Fondo oscuro para el modal
+}
+
+// ─── Modal Banner ────────────────────────────────────────────────────────────
+.modal-banner {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.modal-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-banner-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, #141920 100%);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  --color: var(--txt1);
+  --background: rgba(0, 0, 0, 0.5);
+  --border-radius: 50%;
+  width: 32px;
+  height: 32px;
+}
+
+.modal-banner-info {
+  position: absolute;
+  bottom: 16px;
+  left: 18px;
+  right: 18px;
+}
+
+.modal-game-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--txt1);
+  margin: 0 0 6px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.modal-badges {
+  display: flex;
+  gap: 8px;
+}
+
+.badge-deal {
+  background: var(--neon);
+  color: #000;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+.badge-meta {
+  background: var(--bg1);
+  color: var(--txt2);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--neon-border);
+}
+
+// ─── Modal body ──────────────────────────────────────────────────────────────
+.modal-body {
+  padding: 16px 18px 32px;
+}
+
+.modal-price-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modal-price-old {
+  font-size: 13px;
+  color: var(--txt2);
+  text-decoration: line-through;
+}
+
+.modal-price-new {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--neon);
+  line-height: 1;
+  text-shadow: var(--neon-glow);
+}
+
+.modal-savings-badge {
+  margin-left: auto;
+  background: var(--neon-dim);
+  border: 1px solid rgba(0, 255, 65, 0.4);
+  color: var(--neon);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.modal-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.stat-item {
+  background: var(--bg1);
+  border: 1px solid var(--neon-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 9px;
+  color: var(--txt2);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--txt1);
+
+  &.neon {
+    color: var(--neon);
+  }
+}
+
+// ─── CTA Button ──────────────────────────────────────────────────────────────
+.cta-btn {
+  --background: var(--neon);
+  --color: #000;
+  --border-radius: 12px;
+  --box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  height: 52px;
+  margin-top: 4px;
+
+  &:active {
+    --box-shadow: 0 0 32px rgba(0, 255, 65, 0.6);
+  }
+}

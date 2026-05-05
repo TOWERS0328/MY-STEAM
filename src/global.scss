@@ -1,0 +1,146 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+@import 'animate.css';
+
+/* ===== RESPONSIVE MEDIA QUERIES ===== */
+
+/* Móvil pequeño (hasta 480px) */
+@media (max-width: 480px) {
+  .control-img {
+    width: 200px;
+  }
+
+  .brand-img {
+    width: 220px;
+  }
+}
+
+/* Móvil estándar (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .control-img {
+    width: 250px;
+  }
+
+  .brand-img {
+    width: 270px;
+  }
+}
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .control-img {
+    width: 350px;
+  }
+
+  .brand-img {
+    width: 400px;
+  }
+}
+
+/* Desktop (1025px en adelante) */
+@media (min-width: 1025px) {
+  .control-img {
+    width: 420px;
+  }
+
+  .brand-img {
+    width: 480px;
+  }
+}
+/* En src/global.scss */
+.detail-modal {
+  --background: #141920;
+  --border-radius: 24px 24px 0 0;
+}
+/* ==========================================================================
+   VARIABLES GLOBALES (Tema Oscuro Neón)
+   ========================================================================== */
+:root {
+  --bg0: #0a0e14;
+  --bg1: #1a1f26;
+  --neon: #00ff41;
+  --neon-dim: rgba(0, 255, 65, 0.15);
+  --neon-border: rgba(0, 255, 65, 0.2);
+  --neon-glow: 0 0 8px rgba(0, 255, 65, 0.5);
+  --txt1: #e8e8e8;
+  --txt2: #8b8b8b;
+  --glass-bg: rgba(26, 31, 38, 0.7);
+  --radius: 16px;
+}
+
+/* ==========================================================================
+   ESTILOS COMPARTIDOS
+   ========================================================================== */
+
+// ─── Header ─────────────────────────────────────────────────────────────────
+ion-header ion-toolbar {
+  --background: var(--bg0);
+  --border-width: 0;
+  padding: 8px 16px 0;
+  padding-top: calc(env(safe-area-inset-top) + 12px);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.app-logo {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--neon);
+  letter-spacing: 2px;
+  text-shadow: var(--neon-glow);
+
+  .logo-dim {
+    color: var(--txt2);
+    font-weight: 400;
+  }
+}
+
+.notif-btn {
+  --color: var(--txt2);
+  --padding-start: 0;
+  --padding-end: 0;
+  margin: 0;
+}
+
+

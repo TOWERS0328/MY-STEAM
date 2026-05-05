@@ -1,0 +1,36 @@
+.custom-tab-bar {
+  --background: var(--bg0, #0a0e14);
+  --border: none;
+  border-top: 1px solid var(--neon-border, rgba(0, 255, 65, 0.2));
+  padding-bottom: env(safe-area-inset-bottom); // Para iPhones sin botón
+}
+
+ion-tab-button {
+  --color: var(--txt2, #8b8b8b);
+  --color-selected: var(--neon, #00ff41);
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 1px;
+  background: transparent;
+
+  ion-icon {
+    font-size: 24px;
+    margin-bottom: 2px;
+    transition: all 0.3s ease;
+  }
+
+  ion-label {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  // Efecto Glow solo cuando está seleccionado
+  &.tab-selected {
+    ion-icon {
+      filter: drop-shadow(0 0 6px rgba(0, 255, 65, 0.6));
+      transform: translateY(-2px); // Pequeño salto visual
+    }
+    ion-label {
+      text-shadow: 0 0 4px rgba(0, 255, 65, 0.4);
+    }
+  }
+}

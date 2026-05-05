@@ -1,0 +1,9 @@
+<ion-searchbar
+  class="custom-searchbar"
+  [class.searchbar-has-focus]="isFocused"
+  [placeholder]="placeholder"
+  animated="true"
+  (ionInput)="onInput($event)"
+  (ionFocus)="onFocus()"
+  (ionBlur)="onBlur()">
+</ion-searchbar>

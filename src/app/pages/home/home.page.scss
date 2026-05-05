@@ -1,0 +1,521 @@
+// ─── Variables ──────────────────────────────────────────────────────────────
+:host {
+  --bg0: #0a0e14;
+  --bg1: #1a1f26;
+  --neon: #00ff41;
+  --neon-dim: rgba(0, 255, 65, 0.15);
+  --neon-border: rgba(0, 255, 65, 0.2);
+  --neon-glow: 0 0 8px rgba(0, 255, 65, 0.5);
+  --txt1: #e8e8e8;
+  --txt2: #8b8b8b;
+  --glass-bg: rgba(26, 31, 38, 0.7);
+  --radius: 16px;
+}
+
+// ─── Header ─────────────────────────────────────────────────────────────────
+ion-header ion-toolbar {
+  --background: var(--bg0);
+  --border-width: 0;
+  padding: 8px 16px 0;
+  padding-top: calc(env(safe-area-inset-top) + 12px); // ← agrega esto
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.app-logo {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--neon);
+  letter-spacing: 2px;
+  text-shadow: var(--neon-glow);
+
+  .logo-dim {
+    color: var(--txt2);
+    font-weight: 400;
+  }
+}
+
+.notif-btn {
+  --color: var(--txt2);
+  --padding-start: 0;
+  --padding-end: 0;
+  margin: 0;
+}
+
+// ─── Searchbar ───────────────────────────────────────────────────────────────
+.custom-searchbar {
+  --background: var(--bg1);
+  --color: var(--txt1);
+  --placeholder-color: var(--txt2);
+  --icon-color: var(--txt2);
+  --clear-button-color: var(--txt2);
+  --border-radius: 12px;
+  --box-shadow: none;
+  padding: 0 0 8px;
+
+  &.searchbar-has-focus {
+    --icon-color: var(--neon);
+    border: 1px solid var(--neon);
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 255, 65, 0.2);
+  }
+}
+
+// ─── Sección header ──────────────────────────────────────────────────────────
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px 8px;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--txt2);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-count {
+  font-size: 11px;
+  color: var(--neon);
+  letter-spacing: 0.5px;
+}
+
+// ─── Content ────────────────────────────────────────────────────────────────
+ion-content {
+  --background: var(--bg0);
+}
+
+// ─── Carrusel ────────────────────────────────────────────────────────────────
+.carousel-wrap {
+  padding: 0 18px;
+}
+
+.carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.deal-card {
+  min-width: 155px;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+// ─── Grid de resultados ───────────────────────────────────────────────────────
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 18px 100px;
+}
+
+.grid-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+// ─── Glass card (shared) ─────────────────────────────────────────────────────
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--neon-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:active {
+    border-color: rgba(0, 255, 65, 0.5);
+    box-shadow: 0 0 16px rgba(0, 255, 65, 0.12);
+  }
+}
+
+// ─── Card imagen ─────────────────────────────────────────────────────────────
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.savings-badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: var(--neon);
+  color: #000;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+.store-badge {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 5px;
+  padding: 2px 5px;
+  display: flex;
+  align-items: center;
+}
+
+.store-logo {
+  height: 12px;
+  width: auto;
+  object-fit: contain;
+}
+
+// ─── Card body ───────────────────────────────────────────────────────────────
+.card-body {
+  padding: 8px 10px;
+}
+
+.game-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--txt1);
+  margin: 0 0 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.star-icon {
+  color: var(--neon);
+  font-size: 10px;
+}
+
+.rating-text {
+  font-size: 9px;
+  color: var(--txt2);
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prices {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-old {
+  font-size: 9px;
+  color: var(--txt2);
+  text-decoration: line-through;
+}
+
+.price-new {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--neon);
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
+}
+
+.heart-btn {
+  --color: var(--txt2);
+  --padding-start: 4px;
+  --padding-end: 4px;
+  margin-left: auto;
+  font-size: 16px;
+
+  ion-icon.heart-active {
+    color: var(--neon);
+    filter: drop-shadow(0 0 4px rgba(0, 255, 65, 0.7));
+  }
+}
+
+// ─── Skeleton ────────────────────────────────────────────────────────────────
+.skeleton-card {
+  background: var(--bg1);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.skel-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  --border-radius: 0;
+}
+
+ion-skeleton-text {
+  --background: linear-gradient(
+    90deg,
+    var(--bg1) 0%,
+    rgba(0, 255, 65, 0.06) 50%,
+    var(--bg1) 100%
+  );
+  --background-rgb: 26, 31, 38;
+  border-radius: 4px;
+  margin: 0;
+}
+
+// ─── Empty state ─────────────────────────────────────────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 32px;
+  text-align: center;
+  gap: 10px;
+}
+
+.empty-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--neon-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.empty-icon {
+  font-size: 28px;
+  color: var(--txt2);
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--txt1);
+  margin: 0;
+}
+
+.empty-sub {
+  font-size: 13px;
+  color: var(--txt2);
+  line-height: 1.6;
+  margin: 0;
+
+  strong {
+    color: var(--txt1);
+  }
+}
+
+// ─── Modal ───────────────────────────────────────────────────────────────────
+.detail-modal {
+  --background: #141920;
+  --border-radius: 24px 24px 0 0;
+
+  ion-content {
+    --background: #141920;
+  }
+}
+
+.modal-banner {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.modal-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-banner-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, #141920 100%);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  --color: var(--txt1);
+  --background: rgba(0, 0, 0, 0.5);
+  --border-radius: 50%;
+  width: 32px;
+  height: 32px;
+}
+
+.modal-banner-info {
+  position: absolute;
+  bottom: 16px;
+  left: 18px;
+  right: 18px;
+}
+
+.modal-game-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--txt1);
+  margin: 0 0 6px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.modal-badges {
+  display: flex;
+  gap: 8px;
+}
+
+.badge-deal {
+  background: var(--neon);
+  color: #000;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+.badge-meta {
+  background: var(--bg1);
+  color: var(--txt2);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--neon-border);
+}
+
+// ─── Modal body ──────────────────────────────────────────────────────────────
+.modal-body {
+  padding: 16px 18px 32px;
+}
+
+.modal-price-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modal-price-old {
+  font-size: 13px;
+  color: var(--txt2);
+  text-decoration: line-through;
+}
+
+.modal-price-new {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--neon);
+  line-height: 1;
+  text-shadow: var(--neon-glow);
+}
+
+.modal-savings-badge {
+  margin-left: auto;
+  background: var(--neon-dim);
+  border: 1px solid rgba(0, 255, 65, 0.4);
+  color: var(--neon);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.modal-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.stat-item {
+  background: var(--bg1);
+  border: 1px solid var(--neon-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 9px;
+  color: var(--txt2);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--txt1);
+
+  &.neon {
+    color: var(--neon);
+  }
+}
+
+// ─── CTA Button ──────────────────────────────────────────────────────────────
+.cta-btn {
+  --background: var(--neon);
+  --color: #000;
+  --border-radius: 12px;
+  --box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  height: 52px;
+  margin-top: 4px;
+
+  &:active {
+    --box-shadow: 0 0 32px rgba(0, 255, 65, 0.6);
+  }
+}
+/* Añade esto a tu home.page.scss */
+
+.carousel-item {
+  /* Forzamos el ancho de la tarjeta para que no se comprima */
+  min-width: 155px;
+  width: 155px;
+  flex-shrink: 0;
+
+  /* Aseguramos que el componente app-card ocupe todo el espacio */
+  app-card {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

@@ -1,0 +1,39 @@
+<div class="glass-card grid-card" (click)="openDetail()">
+  <div class="card-img-wrap">
+    <img [src]="game.thumb" alt="{{ game.title }}" class="card-img" />
+
+    <div *ngIf="game.savingsPercent > 0" class="savings-badge">
+      -{{ game.savingsPercent | number:'1.0-0' }}%
+    </div>
+
+    <div class="store-badge" *ngIf="game.storeLogoUrl">
+      <img [src]="game.storeLogoUrl" alt="Store Logo" class="store-logo" />
+    </div>
+  </div>
+
+  <div class="card-body">
+    <h3 class="game-title">{{ game.title }}</h3>
+
+    <div class="rating-row" *ngIf="game.dealRating">
+      <ion-icon name="star" class="star-icon"></ion-icon>
+      <span class="rating-text">{{ game.dealRating }}</span>
+    </div>
+
+    <div class="price-row">
+      <div class="prices">
+        <span class="price-old" *ngIf="game.normalPrice && game.normalPrice !== game.salePrice">
+          ${{ game.normalPrice }}
+        </span>
+        <span class="price-new">${{ game.salePrice }}</span>
+      </div>
+
+      <ion-button fill="clear" class="heart-btn" (click)="toggleFavorite($event)">
+        <ion-icon
+          slot="icon-only"
+          [name]="isFavorite ? 'heart' : 'heart-outline'"
+          [class.heart-active]="isFavorite">
+        </ion-icon>
+      </ion-button>
+    </div>
+  </div>
+</div>

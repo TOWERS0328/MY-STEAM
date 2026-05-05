@@ -1,0 +1,92 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <div class="header-top">
+      <span class="app-logo">MY<span class="logo-dim">STEAMY</span></span>
+      <ion-button fill="clear" class="notif-btn">
+        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <app-input
+      [placeholder]="'Search games & deals...'"
+      (searchChanged)="onSearchFromComponent($event)">
+    </app-input>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ng-container *ngIf="!isSearchActive">
+    <div class="section-header">
+      <span class="section-title">Top 5 Deals</span>
+      <span class="section-count">Updated live</span>
+    </div>
+
+    <div class="carousel-wrap" *ngIf="isLoadingTop">
+      <div class="carousel">
+        <div class="deal-card skeleton-card" *ngFor="let i of [1,2,3]">
+          <ion-skeleton-text animated class="skel-img"></ion-skeleton-text>
+          <div class="card-body">
+            <ion-skeleton-text animated style="width: 80%; height: 12px; margin-bottom: 6px;"></ion-skeleton-text>
+            <ion-skeleton-text animated style="width: 50%; height: 14px;"></ion-skeleton-text>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-wrap" *ngIf="!isLoadingTop">
+      <div class="carousel">
+        <div class="carousel-item" *ngFor="let deal of topDeals; trackBy: trackByDealID">
+          <app-card
+            [game]="deal"
+            [isFavorite]="deal.isFavorite"
+            (favoriteToggled)="toggleFavorite($event.game)"
+            (cardClicked)="openDetail($event)">
+          </app-card>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="isSearchActive">
+    <div class="section-header">
+      <span class="section-title">Results for "{{ searchQuery }}"</span>
+      <span class="section-count" *ngIf="!isLoadingSearch">
+        {{ searchResults.length }} deals
+      </span>
+    </div>
+
+    <div class="results-grid" *ngIf="isLoadingSearch">
+      <div class="grid-card skeleton-card" *ngFor="let i of [1,2,3,4]">
+        <ion-skeleton-text animated class="skel-img"></ion-skeleton-text>
+        <div class="card-body">
+          <ion-skeleton-text animated style="width: 85%; height: 11px; margin-bottom: 5px;"></ion-skeleton-text>
+          <ion-skeleton-text animated style="width: 45%; height: 13px;"></ion-skeleton-text>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-grid" *ngIf="!isLoadingSearch && searchResults.length > 0">
+      <app-card
+        *ngFor="let deal of searchResults; trackBy: trackByDealID"
+        [game]="deal"
+        [isFavorite]="deal.isFavorite"
+        (favoriteToggled)="toggleFavorite($event.game)"
+        (cardClicked)="openDetail($event)">
+      </app-card>
+    </div>
+
+    <div class="empty-state" *ngIf="showEmptyState">
+      <div class="empty-icon-wrap">
+        <ion-icon name="search-outline" class="empty-icon"></ion-icon>
+      </div>
+      <h3 class="empty-title">No deals found</h3>
+      <p class="empty-sub">
+        No results for <strong>"{{ searchQuery }}"</strong>.<br />
+        Try a different title.
+      </p>
+    </div>
+  </ng-container>
+
+</ion-content>

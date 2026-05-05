@@ -1,0 +1,18 @@
+// ─── Searchbar ───────────────────────────────────────────────────────────────
+.custom-searchbar {
+  --background: var(--bg1);
+  --color: var(--txt1);
+  --placeholder-color: var(--txt2);
+  --icon-color: var(--txt2);
+  --clear-button-color: var(--txt2);
+  --border-radius: 12px;
+  --box-shadow: none;
+  padding: 0 0 8px;
+
+  &.searchbar-has-focus {
+    --icon-color: var(--neon);
+    border: 1px solid var(--neon);
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 255, 65, 0.2);
+  }
+}

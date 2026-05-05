@@ -1,0 +1,48 @@
+<ion-content>
+  <div class="modal-banner">
+    <img [src]="game?.thumb" alt="{{ game?.title }}" class="modal-banner-img">
+    <div class="modal-banner-gradient"></div>
+
+    <ion-button fill="clear" class="modal-close-btn" (click)="closeModal()">
+      <ion-icon name="close" slot="icon-only"></ion-icon>
+    </ion-button>
+
+    <div class="modal-banner-info">
+      <h1 class="modal-game-title">{{ game?.title }}</h1>
+      <div class="modal-badges">
+        <span class="badge-deal" *ngIf="game?.savings > 0">-{{ game?.savings | number:'1.0-0' }}%</span>
+        <span class="badge-meta" *ngIf="game?.metacriticScore">Meta: {{ game?.metacriticScore }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-body">
+    <div class="modal-price-row">
+      <div class="modal-prices">
+        <span class="modal-price-old" *ngIf="game?.normalPrice && game?.normalPrice !== game?.salePrice">
+          ${{ game?.normalPrice }}
+        </span>
+        <span class="modal-price-new">${{ game?.salePrice }}</span>
+      </div>
+
+      <div class="modal-savings-badge" *ngIf="game?.savings > 0">
+        Ahorras ${{ (game?.normalPrice - game?.salePrice) | number:'1.2-2' }}
+      </div>
+    </div>
+
+    <div class="modal-stats">
+      <div class="stat-item">
+        <span class="stat-label">Deal Rating</span>
+        <span class="stat-value neon">{{ game?.dealRating || 'N/A' }}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Steam Rating</span>
+        <span class="stat-value">{{ game?.steamRatingText || 'N/A' }}</span>
+      </div>
+    </div>
+
+    <ion-button expand="block" class="cta-btn" (click)="openDealUrl()">
+      Ver Oferta
+    </ion-button>
+  </div>
+</ion-content>
